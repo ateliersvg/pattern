@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Dots pattern in PHP'
 title: Dots
 description: Aligned or staggered rows of round dots, with phase control and wrapped edges.
 order: 10

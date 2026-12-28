@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Chevron pattern in PHP'
 title: Chevron
 description: Stacked zigzags with their peaks aligned, for a surface that has to carry a direction.
 order: 90

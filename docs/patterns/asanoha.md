@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Asanoha pattern in PHP'
 title: Asanoha
 description: The hemp leaf motif, six pointed stars on a triangular lattice.
 order: 97

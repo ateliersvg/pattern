@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Triangles pattern in PHP'
 title: Triangles
 description: The third regular tessellation, one ink for the standing triangles and one for the field they stand on.
 order: 60

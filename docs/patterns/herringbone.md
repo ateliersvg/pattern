@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Herringbone pattern in PHP'
 title: Herringbone
 description: Bricks twice as long as they are wide, each one turned against the one before it.
 order: 85

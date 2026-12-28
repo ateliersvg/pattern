@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Honeycomb pattern in PHP'
 title: Honeycomb
 description: An outlined hexagonal mesh, hexagons standing on a point, for a cell structure or a map ground.
 order: 70

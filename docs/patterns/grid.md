@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Grid pattern in PHP'
 title: Grid
 description: Square cells ruled by one horizontal and one vertical line, for a plan or a background measure.
 order: 50

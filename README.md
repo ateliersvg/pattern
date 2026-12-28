@@ -1,9 +1,8 @@
 <h1 align="center">
-  <img src=".github/atelier-pattern.svg"
-       alt="Atelier Pattern">
+  <img src=".github/atelier-pattern.svg" alt="Atelier Pattern">
 </h1>
 
-<p align="center">Repeatable SVG tiles for fills and strokes, in PHP.</p>
+<p align="center">Generate SVG patterns in PHP.</p>
 
 <p align="center">
   <img alt="PHP Version" src="https://img.shields.io/badge/PHP-8.3%2B-f4715c?labelColor=14141c">
@@ -11,30 +10,23 @@
   <img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/ateliersvg/pattern/CI.yml?branch=main&label=Tests&labelColor=14141c&color=f4715c">
   <img alt="PHPUnit" src="https://img.shields.io/badge/PHPUnit-12-f4715c?labelColor=14141c">
   <img alt="PHPStan" src="https://img.shields.io/badge/PHPStan-max-f4715c?labelColor=14141c">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-f4715c?labelColor=14141c"></a>
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-f4715c?labelColor=14141c">
 </p>
-
-Fill a surface with dots, stripes, grids, or geometric and seeded motifs. Each tile joins
-with itself so the pattern repeats across the surface.
 
 ```php
 use Atelier\Pattern\Pattern;
 
-$dots = Pattern::dots(spacing: 14, radius: 2.2, stagger: 0.5)->withColor('#f4715c');
+$dots = Pattern::dots(spacing: 14, radius: 2.2, stagger: 0.5)
+    ->withColor('#f4715c');
 ```
-
-Examples from the catalogue: staggered dots and seigaiha.
 
 <p align="center">
   <img src="docs/images/dots.svg" width="240" alt="Staggered dots repeating across a surface">
   <img src="docs/images/seigaiha.svg" width="240" alt="Overlapping arcs forming a repeating seigaiha pattern">
 </p>
 
-A pattern is an immutable value. It needs no document to exist and provides a `<pattern>`
-element plus the `url(#id)` that references it. Add the tile to an Atelier SVG document and
-use it as a fill or stroke. For drawings generated for one viewport, see `atelier/field`.
-
-**[Style](#style) · [Catalogue](#catalogue) · [Errors](#error-handling) · [Gallery](#gallery) · [Documentation](#documentation)**
+**[Fill and stroke](#fill-and-stroke) · [Styling](#styling) · [Patterns](#patterns) ·
+[Examples](#examples) · [Documentation](#documentation)**
 
 ## Installation
 
@@ -42,68 +34,66 @@ use it as a fill or stroke. For drawings generated for one viewport, see `atelie
 composer require atelier/pattern
 ```
 
-Requires PHP 8.3+ and `atelier/svg`. Composer installs the package dependencies.
+Requires PHP 8.3 or later. Composer installs `atelier/svg`.
 
-## Quick start
+## Fill and stroke
+
+Register the tile once in an Atelier SVG document. Reuse the same PHP object
+for the rectangle's fill and the circle's stroke.
 
 ```php
-<?php
+use Atelier\Pattern\PatternRegistry;
 
-declare(strict_types=1);
+(new PatternRegistry($dots))
+    ->attachTo($document);
 
+$rectangle->setAttribute('fill', $dots->fill());
+$circle->setAttribute('stroke', $dots->fill());
+```
+
+Both shapes reference the same `<pattern>` in `<defs>`. Set `stagger: 0` for aligned rows
+or `0.5` for a half-step offset. See the [complete example](docs/getting-started.md#fill-a-shape).
+
+## Styling
+
+Start with vertical stripes. Rotate and recolor them for a second fill, then
+lower the opacity for a third. All three tiles keep the same spacing and thickness.
+
+<p align="center">
+  <img src=".github/stripe-styles.svg" width="700" alt="Vertical blue stripes, diagonal coral stripes and the same diagonal stripes at 35 percent opacity">
+</p>
+
+```php
 use Atelier\Pattern\Pattern;
 use Atelier\Pattern\PatternRegistry;
-use Atelier\Svg\Document;
-use Atelier\Svg\Dumper\CompactXmlDumper;
-use Atelier\Svg\Element\Shape\RectElement;
 
-require __DIR__.'/vendor/autoload.php';
-
-$dots = Pattern::dots(spacing: 14, radius: 2.2, stagger: 0.5)->withColor('#f4715c');
-
-$document = Document::create(360, 200);
-(new PatternRegistry($dots))->attachTo($document);
-
-$surface = new RectElement();
-$surface->setWidth('360')->setHeight('200');
-$surface->setAttribute('fill', $dots->fill());
-
-$document->getRootElement()?->appendChild($surface);
-
-echo (new CompactXmlDumper())->dump($document);
-```
-
-The example has three steps:
-
-1. Create the tile with `Pattern::dots()`.
-2. Register it in the document with `PatternRegistry`.
-3. Fill the rectangle using `$dots->fill()`.
-
-The registry places the tile in `<defs>`. Its identifier is derived from its geometry and style.
-
-## Style
-
-Style methods return a new pattern, leaving the original unchanged.
-The following snippets reuse the imports and autoloader above.
-
-```php
 $stripes = Pattern::stripes(spacing: 12, thickness: 4)
-    ->withColor('#c0392b')
-    ->withOpacity(0.4)
+    ->withColor('#2563eb');
+
+$accent = $stripes
+    ->withColor('#e0523e')
     ->withAngle(30);
+
+$muted = $accent->withOpacity(0.35);
+
+$registry = new PatternRegistry($stripes, $accent, $muted);
+$registry->attachTo($document);
 ```
 
-The default paint is `currentColor` and the tile background is transparent. The colour inherits
-from the pattern definition's ancestors in `<defs>`; setting `color` on the SVG root themes it.
-A consuming shape's own `color` does not recolour that definition. For independent colours,
-create patterns with different `withColor()` values and register each one.
+Each variation gets its own ID. Use `$stripes->fill()`, `$accent->fill()` or
+`$muted->fill()` on any shape in the document. The gaps stay transparent.
 
-## Catalogue
+Omit `withColor()` to inherit `currentColor` from the SVG root. The pattern
+inherits through `<defs>`, so changing the rectangle's `color` leaves the dots unchanged.
+
+## Patterns
+
+Reuse the same seed to reproduce a random tile, for example `Pattern::confetti(seed: 42)`.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/patterns/dots.md"><img src="docs/images/dots.svg" width="180" alt="An even lattice of dots"><br>Dots</a>
+      <a href="docs/patterns/dots.md"><img src="docs/images/dots.svg" width="180" alt="Rows of dots offset by half the spacing"><br>Dots</a>
     </td>
     <td align="center" width="50%">
       <a href="docs/patterns/stripes.md"><img src="docs/images/stripes.svg" width="180" alt="Parallel bands"><br>Stripes</a>
@@ -199,52 +189,36 @@ create patterns with different `withColor()` values and register each one.
   </tr>
 </table>
 
-## Error handling
+## Examples
 
-Invalid geometry or styling throws `Atelier\Pattern\Exception\InvalidArgumentException`.
-All package exceptions implement `Atelier\Pattern\Exception\ExceptionInterface`.
-Each tile documents its accepted ranges; see [Getting started](docs/getting-started.md)
-for validation, identifiers, and seeded output guarantees.
-
-## Gallery
-
-From a repository checkout with dependencies installed:
+Run the gallery from a checkout with the dependencies installed.
 
 ```bash
 composer gallery
 ```
 
-Writes `examples/output/index.html` with every tile rendered at 300 by 200.
+Open `examples/output/index.html` to see each pattern on a 300 × 200 surface.
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md): install the package and produce a first SVG.
-- [Illustrated catalogue](docs/patterns/index.md): choose a tile and explore its parameters.
-- [Package overview](docs/index.md): understand the API and its boundaries.
+- [Fill a shape with a pattern](docs/getting-started.md#fill-a-shape)
+- [Set the tile color](docs/getting-started.md#give-it-a-colour)
+- [Browse patterns and their options](docs/patterns/index.md)
 
-Read the complete guides and generated illustrations in [docs/](docs/).
+[Full documentation](https://ateliersvg.com/pattern/)
 
 ## Contributing
 
-Contributions are welcome. Visit the [project on GitHub](https://github.com/ateliersvg/pattern)
-to [report a bug](https://github.com/ateliersvg/pattern/issues/new),
-[suggest a feature](https://github.com/ateliersvg/pattern/issues/new), or
-[open a pull request](https://github.com/ateliersvg/pattern/pulls).
+[Report a bug or suggest a feature](https://github.com/ateliersvg/pattern/issues/new)
+or [open a pull request](https://github.com/ateliersvg/pattern/pulls).
 
-Before submitting code, run:
+Run the checks before submitting a change.
 
 ```bash
 composer qa
-composer coverage
 ```
 
-Changes to public behaviour need tests and a documentation update.
-Keep line coverage at 100%. Coverage reporting requires PCOV or Xdebug.
-
-## Support
-
-Bug reports, security disclosures, and contribution guidelines are collected at
-[ateliersvg.com/support](https://ateliersvg.com/support/).
+Please add tests for your changes and update the documentation where needed.
 
 ## License
 

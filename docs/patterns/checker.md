@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Checker pattern in PHP'
 title: Checker
 description: Alternating filled and empty cells, with the surface underneath showing through the empty half.
 order: 100

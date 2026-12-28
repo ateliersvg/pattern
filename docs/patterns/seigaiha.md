@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Seigaiha pattern in PHP'
 title: Seigaiha
 description: The blue ocean wave, rows of concentric fans where each row takes most of the one behind it.
 order: 98

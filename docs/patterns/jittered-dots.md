@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Jittered dots pattern in PHP'
 title: Jittered dots
 description: A dotted lattice with every dot pushed off its node, for a texture that reads as placed by hand.
 order: 120

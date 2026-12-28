@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Houndstooth pattern in PHP'
 title: Houndstooth
 description: The broken check of woven wool, filled shapes whose pointed teeth interlock across the surface.
 order: 95
