@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Scales pattern in PHP'
 title: Scales
 description: Rows of overlapping half ellipses laid out like fish scales, for water, a roof, or a feathered surface.
 order: 80

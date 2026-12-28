@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Stripes pattern in PHP'
 title: Stripes
 description: Parallel bands of a fixed width, vertical by default and turned to any angle through withAngle().
 order: 30

@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Voronoi pattern in PHP'
 title: Voronoi
 description: A repeating Voronoi partition with convex cells, optional fills and wrapped borders.
 order: 160

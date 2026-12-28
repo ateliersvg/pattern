@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Flower of life pattern in PHP'
 title: Flower of life
 description: Circles spaced by their own radius on a triangular lattice, so every one passes through the middles of six others.
 order: 99

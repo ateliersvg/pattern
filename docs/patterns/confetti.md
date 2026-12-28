@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Confetti pattern in PHP'
 title: Confetti
 description: Small shapes thrown across the surface, each with its own number of sides, size, and bearing.
 order: 150

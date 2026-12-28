@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Staggered bricks pattern in PHP'
 title: Staggered bricks
 description: Coursed brickwork whose bond is dealt rather than measured, so no two courses read the same.
 order: 140

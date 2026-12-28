@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Mosaic pattern in PHP'
 title: Mosaic
 description: A Voronoi partition read on a grid, square cells taking the tone of their nearest seed.
 order: 170

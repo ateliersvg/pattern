@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Truchet pattern in PHP'
 title: Truchet
 description: Quarter circles turned at random in every cell, joining into one tangle of continuous curves.
 order: 110

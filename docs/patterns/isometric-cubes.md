@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Isometric cubes pattern in PHP'
 title: Isometric cubes
 description: Rhombs shaded on three faces so a flat surface reads as a stack of cubes seen from above.
 order: 96

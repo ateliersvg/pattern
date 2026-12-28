@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Crosshatch pattern in PHP'
 title: Crosshatch
 description: Two diagonals crossing in every cell, for shading that darkens a surface without filling it.
 order: 40

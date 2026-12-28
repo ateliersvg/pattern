@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Greek key pattern in PHP'
 title: Greek key
 description: The Greek fret, a key spiralling off a continuous rule.
 order: 102

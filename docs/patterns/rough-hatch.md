@@ -1,4 +1,5 @@
 ---
+metaTitle: 'SVG Rough hatch pattern in PHP'
 title: Rough hatch
 description: Hatching with an uneven spacing and a wandering inclination, for shading that reads as drawn.
 order: 130
